@@ -109,7 +109,7 @@ def ThreeConnected {V : Type*} [Fintype V] (G : SimpleGraph V) : Prop :=
 
 /-- A path on `k` vertices of `G`: `k` distinct vertices, consecutive ones adjacent. -/
 def IsKPath {V : Type*} (G : SimpleGraph V) (k : ℕ) (f : Fin k → V) : Prop :=
-  Function.Injective f ∧ ∀ (i : ℕ) (h : i + 1 < k), G.Adj (f ⟨i, by omega⟩) (f ⟨i + 1, h⟩)
+  Function.Injective f ∧ ∀ (i : ℕ) (h : i + 1 < k), G.Adj (f ⟨i, Nat.lt_of_succ_lt h⟩) (f ⟨i + 1, h⟩)
 
 /-! ### The theorems -/
 

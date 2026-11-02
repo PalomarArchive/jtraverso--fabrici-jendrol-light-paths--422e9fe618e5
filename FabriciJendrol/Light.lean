@@ -35,7 +35,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- A path on `k` vertices. -/
 def IsKPath (G : SimpleGraph V) (k : ℕ) (f : Fin k → V) : Prop :=
-  Function.Injective f ∧ ∀ (i : ℕ) (h : i + 1 < k), G.Adj (f ⟨i, by omega⟩) (f ⟨i + 1, h⟩)
+  Function.Injective f ∧ ∀ (i : ℕ) (h : i + 1 < k), G.Adj (f ⟨i, Nat.lt_of_succ_lt h⟩) (f ⟨i + 1, h⟩)
 
 theorem degree_le_of_le {G G' : SimpleGraph V} [DecidableRel G.Adj] [DecidableRel G'.Adj]
     (h : G ≤ G') (v : V) : G.degree v ≤ G'.degree v := by
