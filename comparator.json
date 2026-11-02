@@ -1,0 +1,15 @@
+{
+  "challenge_module": "FabriciJendrolChallenge",
+  "solution_module": "FabriciJendrolSolution",
+  "theorem_names": [
+    "FabriciJendrolTheorem.light_path",
+    "FabriciJendrolTheorem.only_paths_light"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,28 @@
+name = "fabrici_jendrol"
+version = "0.1.0"
+defaultTargets = ["FabriciJendrol", "FabriciJendrolChallenge", "FabriciJendrolSolution"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "lebesgue_star"
+git = "https://github.com/jtraverso/lebesgue-light-stars"
+rev = "76c43b645dc6dbf14dbf6d5151fac448a1c34835"
+
+[[lean_lib]]
+name = "FabriciJendrol"
+globs = ["FabriciJendrol.+"]
+
+[[lean_lib]]
+name = "FabriciJendrolChallenge"
+
+[[lean_lib]]
+name = "FabriciJendrolSolution"

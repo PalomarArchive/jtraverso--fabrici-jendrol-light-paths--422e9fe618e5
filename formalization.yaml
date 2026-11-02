@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Light paths and only paths in 3-connected planar graphs (Fabrici–Jendrol')"
+  description: >-
+    A Lean 4 / Mathlib formalization of the two theorems of Fabrici and Jendrol' (1997), for finite
+    simple graphs with the combinatorial planarity (genus-zero rotation systems) of the registered
+    entry Kuratowski's theorem. Theorem 1 (light_path): a 3-connected planar graph that contains a
+    path on k ≥ 1 vertices contains such a path whose vertices all have degree at most 5k.
+    Theorem 2 (only_paths_light): for every connected planar graph H that is not a path (not
+    isomorphic to pathGraph on its vertex count) and every m, there is a 3-connected planar graph
+    containing a copy of H in which every copy of H (an injective edge-preserving map) has a vertex
+    of degree at least m. Two statements. Theorem 1 follows the proof reproduced in the
+    Jendrol'–Voss survey (maximal counterexample, chords at major vertices, a major vertex with at
+    most five major neighbours). Theorem 2 uses a different construction from the article's: H is
+    completed to an edge-maximal planar graph, whose faces are triangles, and two chains of
+    repeated stellations are inserted in every face, so that the light vertices induce disjoint
+    paths; the result is a plane triangulation, hence 3-connected. The extremal example for 5k is
+    not formalized.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C10", "05C38", "05C07"]
+
+sources:
+  - title: "Subgraphs with restricted degrees of their vertices in planar 3-connected graphs"
+    authors:
+      - "Igor Fabrici"
+      - "Stanislav Jendrol'"
+    id: "doi:10.1007/BF03353001"
+    type: "paper"
+    location: "Graphs and Combinatorics 13 (1997) 245–250: the 5k theorem for paths and the theorem that only paths are light."
+    relationship: "formalizes"
+    note: >-
+      Both theorems are formalized. The article itself was not accessible to the author
+      (paywall), so the statements were taken from the Jendrol'–Voss survey and from Mohar (2000),
+      which restate them, and the proof of Theorem 1 follows the survey's reproduction of the
+      Fabrici–Jendrol' argument. The proof of Theorem 2 is not the article's: instead of inserting
+      wheels in the faces of a triangulation containing H, it inserts two chains of stellations in
+      every face of an edge-maximal planar supergraph of H. Theorem 2 is proved for every m (not
+      only m ≥ 3). The extremal example showing that 5k is best possible is not formalized. The
+      formalization is by a different author; the article's authors were not involved.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Light subgraphs of graphs embedded in the plane and in the projective plane — a survey"
+    authors:
+      - "Stanislav Jendrol'"
+      - "Heinz-Jürgen Voss"
+    id: "doi:10.1016/j.disc.2012.11.007"
+    type: "paper"
+    location: "Section 5, Theorems 5.1 and 5.2 and their proofs."
+    relationship: "uses"
+    note: >-
+      Source of the proof of Theorem 1 that is formalized here, and of the statement of Theorem 2.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-01-000025 (jtraverso/lebesgue-light-stars @ 76c43b6)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency, and through it the registered entries Borodin's light triangles
+      (PALOMAR-2026-11-01-000024, orbit lemmas) and Kotzig's light edges (PALOMAR-2026-11-01-000023:
+      the definition of 3-connectivity, face lengths, light edges in planar graphs of minimum
+      degree four).
+  - id: "PALOMAR-2026-10-15-000018 (jtraverso/kuratowski @ 696ec89)"
+    relationship: "builds-on"
+    note: >-
+      The definitions of planarity (numClasses to PlaneMap) are copied verbatim from its Challenge;
+      its library supplies plane maps, Euler's formula, adding an edge inside a face, the facial
+      lemmas of 3-connected plane maps, planarity of minors and the non-planarity of K5.
+
+status:
+  scope: >-
+    Both statements are proved for finite simple graphs. Known gaps relative to the source: the
+    extremal example for the bound 5k is not formalized; the Heffter–Edmonds–Ringel correspondence
+    between genus-zero rotation systems and sphere embeddings is not formalized (as in the
+    Kuratowski entry).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Wrote the whole Lean development (FabriciJendrol/), the Challenge/Solution pair and the
+        packaging under the author's direction, and designed the construction used for Theorem 2.
+        Before formalizing, the stellation rule and the gadget were checked on concrete
+        triangulations with Jacobian (graph.embedding.orientable.check) and with a Certo domain
+        sweep. Checked with a local build, a comparison of the elaborated Challenge and Solution
+        statements and definitions (pp.all), and #print axioms (Lean v4.35.0-rc3, Mathlib
+        c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about one day"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified: no
+    sorry, axioms limited to propext, Classical.choice and Quot.sound, identical elaborated
+    statements and definitions in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    Graphs are Mathlib SimpleGraphs on a finite vertex type; degrees are Mathlib's degree. A planar
+    graph is a graph with a genus-zero rotation system (the registered Kuratowski entry's plane
+    map) rather than a topological embedding. A path on k vertices is an injective map from Fin k
+    whose consecutive values are adjacent. In Theorem 2, a copy of H is an injective map of the
+    vertices sending edges to edges (a not necessarily induced subgraph), "H is not a path" is
+    stated as H not being isomorphic to pathGraph on its number of vertices, the vertex type of
+    the constructed graph is a Type, and the statement holds for every natural number m.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent checked
+    the statements and the definitions against the restatements of the source. No independent
+    human review of the formalization has been performed.
+
+alignment:
+  namespace: "FabriciJendrolTheorem"
+  statements:
+    - {source: "Fabrici–Jendrol' 1997, Theorem 1 (5k bound for paths)", lean: "FabriciJendrolTheorem.light_path", module: "FabriciJendrolChallenge", status: "proved"}
+    - {source: "Fabrici–Jendrol' 1997, Theorem 2 (only paths are light)", lean: "FabriciJendrolTheorem.only_paths_light", module: "FabriciJendrolChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.
